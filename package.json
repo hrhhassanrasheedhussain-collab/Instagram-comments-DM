@@ -1,0 +1,27 @@
+{
+  "name": "instagram-comments-dm",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Comment-to-DM bot for Instagram on Cloudflare Workers (free plan).",
+  "scripts": {
+    "dev": "wrangler dev --local --persist-to .wrangler/state",
+    "dev:dry": "wrangler dev --local --persist-to .wrangler/state --var DMS_DRY_RUN:1",
+    "db:local": "wrangler d1 migrations apply dms --local --persist-to .wrangler/state",
+    "db:remote": "wrangler d1 migrations apply dms --remote",
+    "deploy": "wrangler deploy",
+    "typecheck": "tsc --noEmit",
+    "test": "esbuild test/unit.test.ts --bundle --platform=node --format=esm --log-level=warning --outfile=.wrangler/test/unit.test.mjs && node --test .wrangler/test/unit.test.mjs",
+    "simulate": "node scripts/simulate.mjs",
+    "dms:next": "node scripts/dms.mjs",
+    "dms": "node scripts/dms.mjs"
+  },
+  "dependencies": {
+    "hono": "^4.13.23"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261129.1",
+    "typescript": "^7.0.2",
+    "wrangler": "^4.169.1"
+  }
+}

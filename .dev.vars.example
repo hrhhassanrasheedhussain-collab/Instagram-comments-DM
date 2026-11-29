@@ -1,0 +1,4 @@
+# Copy to .dev.vars for local development (never commit .dev.vars).
+IG_APP_SECRET=local-test-secret
+DASHBOARD_PASSWORD=local-password
+IG_ACCESS_TOKEN=not-needed-in-dry-run

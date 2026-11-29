@@ -1,0 +1,29 @@
+# Cloudflare Workers config. Everything here fits the Workers FREE plan.
+name = "instagram-dms"
+main = "src/index.ts"
+compatibility_date = "2025-09-01"
+
+# Cron Trigger: nudges, retries, "next post" connections, catch-up. Free plan allows 5 crons.
+[triggers]
+crons = ["*/5 * * * *"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "dms"
+# Replace with the id printed by `npx wrangler d1 create dms` (see README step 5).
+database_id = "00000000-0000-0000-0000-000000000000"
+migrations_dir = "migrations"
+
+[vars]
+IG_API_VERSION = "v23.0"
+DMS_DRY_RUN = "0"
+# Shown on the privacy policy page Meta requires. Fill these in before going Live.
+OWNER_NAME = ""
+CONTACT_EMAIL = ""
+
+# Secrets (never put them here; use `npx wrangler secret put NAME`):
+#   IG_ACCESS_TOKEN     Instagram token from Meta's "Generate token" button
+#   IG_APP_SECRET       Instagram app secret (App dashboard > Instagram > API setup)
+#   DASHBOARD_PASSWORD  password for the dashboard and automation API
+# Optional:
+#   CF_API_TOKEN + CF_ACCOUNT_ID  exact usage numbers from Cloudflare's free analytics API
